@@ -117,8 +117,6 @@ export default function ProductCatalog({
     </aside>
   );
 
-  console.log(categories);
-  console.log(data);
   return (
     <section className="bg-[#f6f8fa] py-10 md:py-14" dir="rtl">
       <div className="container-site">

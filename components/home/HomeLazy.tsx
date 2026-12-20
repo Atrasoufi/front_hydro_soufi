@@ -275,7 +275,6 @@ export default function HomeLazy() {
         id: `fallback-${index}`,
       }));
 
-  console.log(servicesRequest);
   return (
     <div id="home-lazy" dir="rtl">
       {/* FEATURES */}
