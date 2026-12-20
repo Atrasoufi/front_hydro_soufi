@@ -3,7 +3,7 @@ import PageShell from '../../components/shared/PageShell';
 import Hero from '../../components/shared/Hero';
 import { getServices } from '../../lib/api';
 import ServicesGrid from '../../components/services/ServicesGrid';
-import AparatVideoGrid from '../../components/common/AparatVideoGrid';
+import AparatVideoShowcase from '../../components/common/AparatVideoShowcase';
 
 export const metadata = createPageMetadata("/services");
 export default async function Services() {
@@ -19,7 +19,7 @@ export default async function Services() {
         image="/images/hero-services.svg"
       />
       <ServicesGrid data={data} />
-      <AparatVideoGrid />
+      <AparatVideoShowcase />
     </PageShell>
   );
 }

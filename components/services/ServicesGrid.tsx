@@ -22,9 +22,32 @@ const fallbackImages = [
 ];
 
 const icons = [Cog, Settings2, Wrench, Gauge, PenTool, Headphones];
+const fallbackServices = [
+  {
+    name: "طراحی و ساخت پاورپک",
+    short_description: "طراحی مهندسی و ساخت یونیت هیدرولیک متناسب با نیاز پروژه.",
+    icon: Cog,
+  },
+  {
+    name: "تعمیر جک و سیلندر",
+    short_description: "بازسازی و تعمیر تخصصی انواع جک و سیلندرهای صنعتی.",
+    icon: Wrench,
+  },
+  {
+    name: "عیب‌یابی مدارات هیدرولیک",
+    short_description: "بررسی فنی مدار و ارائه راهکار برای بهبود عملکرد سیستم.",
+    icon: Gauge,
+  },
+  {
+    name: "تأمین پمپ و شیرآلات",
+    short_description: "تأمین تجهیزات هیدرولیک متناسب با مشخصات فنی پروژه.",
+    icon: Settings2,
+  },
+];
 
 export default function ServicesGrid({ data }: { data: Service[] }) {
   const active = data.filter((s) => s.is_active);
+  const hasServices = active.length > 0;
 
   return (
     <div dir="rtl">
@@ -46,13 +69,16 @@ export default function ServicesGrid({ data }: { data: Service[] }) {
               </p>
             </div>
 
-            <div className="rounded-full bg-white px-4 py-2 text-xs font-bold text-slate-500 shadow-sm">
-              {active.length.toLocaleString("fa-IR")} خدمت فعال
+            <div className="w-fit rounded-full border border-[#ffb51b]/20 bg-[#ffb51b]/10 px-4 py-2 text-xs font-bold text-[#9b6800]">
+              {hasServices
+                ? `${active.length.toLocaleString("fa-IR")} خدمت تخصصی`
+                : "خدمات تخصصی هیدرولیک"}
             </div>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {active.map((service, index) => {
+            {hasServices
+              ? active.map((service, index) => {
               const Icon = icons[index % icons.length];
 
               const imageSrc =
@@ -63,7 +89,7 @@ export default function ServicesGrid({ data }: { data: Service[] }) {
                 <Link
                   key={service.id}
                   href={`/services/${service.id}`}
-                  className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_8px_30px_rgba(10,30,50,.05)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(10,30,50,.10)]"
+                  className="group overflow-hidden rounded-2xl border border-[#dce5ed] bg-white shadow-[0_8px_30px_rgb(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(10,30,50,.10)]"
                 >
                   <div className="relative h-48 overflow-hidden bg-slate-100">
                     <Image
@@ -102,7 +128,27 @@ export default function ServicesGrid({ data }: { data: Service[] }) {
                   </div>
                 </Link>
               );
-            })}
+              })
+              : fallbackServices.map(({ name, short_description, icon: Icon }) => (
+                  <Link
+                    key={name}
+                    href="/consultation"
+                    className="group rounded-2xl border border-[#dce5ed] bg-white p-6 shadow-[0_8px_30px_rgb(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[#ffb51b]/50 hover:shadow-[0_18px_45px_rgba(10,30,50,.10)]"
+                  >
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#ffb51b]/20 bg-[#ffb51b]/10 text-[#a66d00] transition group-hover:bg-[#ffb51b]">
+                      <Icon size={21} />
+                    </div>
+                    <h3 className="mt-5 text-base font-black text-[#10243a]">
+                      {name}
+                    </h3>
+                    <p className="mt-2 text-xs leading-6 text-slate-500">
+                      {short_description}
+                    </p>
+                    <span className="mt-5 inline-flex items-center gap-2 text-[11px] font-extrabold text-[#9b6800]">
+                      درخواست مشاوره <ArrowLeft size={14} />
+                    </span>
+                  </Link>
+                ))}
           </div>
         </div>
       </section>

@@ -43,7 +43,7 @@ export default function Header() {
           <div className="mr-auto hidden shrink-0 items-center xl:flex">
             <Link
               href="/consultation"
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-[#ffb51b]/60 bg-white/5 px-4 text-[11px] font-bold text-[#ffb51b] transition hover:bg-[#ffb51b]/10"
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#ffb51b]/40 bg-white/90 px-4 py-2 text-xs font-bold text-[#10243a] transition-all hover:bg-[#ffb51b]"
             >
               درخواست مشاوره
               <MessageCircle size={14} />
@@ -55,7 +55,7 @@ export default function Header() {
             <Link
               href="/consultation"
               aria-label="درخواست مشاوره"
-              className="inline-flex h-10 items-center rounded-full border border-[#ffb51b]/60 px-3 text-[10px] font-bold text-[#ffb51b] transition hover:bg-[#ffb51b]/10 sm:px-4 sm:text-[11px]"
+              className="inline-flex h-10 items-center rounded-lg border border-[#ffb51b]/40 bg-white/90 px-3 py-2 text-[10px] font-bold text-[#10243a] transition-all hover:bg-[#ffb51b] sm:px-4 sm:text-[11px]"
             >
               <span className="sm:hidden">مشاوره</span>
               <span className="hidden sm:inline">درخواست مشاوره</span>
