@@ -35,6 +35,26 @@ const initialForm: FormState = {
   message: "",
 };
 
+function getErrorMessage(data: unknown): string {
+  const fallback = "ارسال درخواست انجام نشد. لطفاً دوباره تلاش کنید.";
+  if (!data || typeof data !== "object") return fallback;
+
+  const payload = data as Record<string, unknown>;
+  for (const key of ["detail", "message"]) {
+    const value = payload[key];
+    if (typeof value === "string" && value.trim()) return value;
+  }
+
+  // DRF validation errors are usually returned as { field: ["message"] }.
+  const messages = Object.entries(payload).flatMap(([field, value]) => {
+    const entries = Array.isArray(value) ? value : [value];
+    return entries
+      .filter((entry): entry is string => typeof entry === "string")
+      .map((entry) => `${field}: ${entry}`);
+  });
+  return messages.length ? messages.join(" ") : fallback;
+}
+
 export default function ConsultationForm() {
   const [form, setForm] = useState<FormState>(initialForm);
   const [loading, setLoading] = useState(false);
@@ -66,12 +86,7 @@ export default function ConsultationForm() {
       const data = await response.json().catch(() => null);
 
       if (!response.ok) {
-        const message =
-          data?.detail ||
-          data?.message ||
-          "ارسال درخواست انجام نشد. لطفاً دوباره تلاش کنید.";
-
-        throw new Error(message);
+        throw new Error(getErrorMessage(data));
       }
 
       setSuccess(true);
