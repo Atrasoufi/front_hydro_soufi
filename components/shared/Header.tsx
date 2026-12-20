@@ -40,18 +40,27 @@ export default function Header() {
           </nav>
 
           {/* Desktop CTA */}
-          <div className="mr-auto hidden shrink-0 sm:flex items-center">
+          <div className="mr-auto hidden shrink-0 items-center xl:flex">
             <Link
               href="/consultation"
-              className="gold-btn px-3 py-2.5 text-[11px] sm:px-4"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-[#ffb51b]/60 bg-white/5 px-4 text-[11px] font-bold text-[#ffb51b] transition hover:bg-[#ffb51b]/10"
             >
               درخواست مشاوره
               <MessageCircle size={14} />
             </Link>
           </div>
 
-          {/* Mobile menu */}
-          <details className="relative mr-auto xl:hidden">
+          {/* Compact CTA and mobile menu */}
+          <div className="mr-auto flex shrink-0 items-center gap-2 xl:hidden">
+            <Link
+              href="/consultation"
+              aria-label="درخواست مشاوره"
+              className="inline-flex h-10 items-center rounded-full border border-[#ffb51b]/60 px-3 text-[10px] font-bold text-[#ffb51b] transition hover:bg-[#ffb51b]/10 sm:px-4 sm:text-[11px]"
+            >
+              <span className="sm:hidden">مشاوره</span>
+              <span className="hidden sm:inline">درخواست مشاوره</span>
+            </Link>
+            <details className="relative">
             <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white marker:hidden [&::-webkit-details-marker]:hidden">
               <Menu size={20} />
             </summary>
@@ -73,16 +82,10 @@ export default function Header() {
                   </Link>
                 ))}
 
-                <Link
-                  href="/consultation"
-                  className="gold-btn mt-2 w-full text-xs"
-                >
-                  درخواست مشاوره
-                  <MessageCircle size={14} />
-                </Link>
               </nav>
             </div>
-          </details>
+            </details>
+          </div>
         </div>
       </div>
     </header>
